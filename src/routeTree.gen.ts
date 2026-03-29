@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as RunServerIndexRouteImport } from './routes/run-server/index'
+import { Route as ServerFnExampleIndexRouteImport } from './routes/server-fn-example/index'
 import { Route as PostsIndexRouteImport } from './routes/posts/index'
 import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
 
@@ -31,9 +31,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RunServerIndexRoute = RunServerIndexRouteImport.update({
-  id: '/run-server/',
-  path: '/run-server/',
+const ServerFnExampleIndexRoute = ServerFnExampleIndexRouteImport.update({
+  id: '/server-fn-example/',
+  path: '/server-fn-example/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsIndexRoute = PostsIndexRouteImport.update({
@@ -53,14 +53,14 @@ export interface FileRoutesByFullPath {
   '/posts': typeof PostsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts/': typeof PostsIndexRoute
-  '/run-server/': typeof RunServerIndexRoute
+  '/server-fn-example/': typeof ServerFnExampleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
-  '/run-server': typeof RunServerIndexRoute
+  '/server-fn-example': typeof ServerFnExampleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,7 +69,7 @@ export interface FileRoutesById {
   '/posts': typeof PostsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts/': typeof PostsIndexRoute
-  '/run-server/': typeof RunServerIndexRoute
+  '/server-fn-example/': typeof ServerFnExampleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,9 +79,9 @@ export interface FileRouteTypes {
     | '/posts'
     | '/posts/$postId'
     | '/posts/'
-    | '/run-server/'
+    | '/server-fn-example/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/posts/$postId' | '/posts' | '/run-server'
+  to: '/' | '/about' | '/posts/$postId' | '/posts' | '/server-fn-example'
   id:
     | '__root__'
     | '/'
@@ -89,14 +89,14 @@ export interface FileRouteTypes {
     | '/posts'
     | '/posts/$postId'
     | '/posts/'
-    | '/run-server/'
+    | '/server-fn-example/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   PostsRoute: typeof PostsRouteWithChildren
-  RunServerIndexRoute: typeof RunServerIndexRoute
+  ServerFnExampleIndexRoute: typeof ServerFnExampleIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -122,11 +122,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/run-server/': {
-      id: '/run-server/'
-      path: '/run-server'
-      fullPath: '/run-server/'
-      preLoaderRoute: typeof RunServerIndexRouteImport
+    '/server-fn-example/': {
+      id: '/server-fn-example/'
+      path: '/server-fn-example'
+      fullPath: '/server-fn-example/'
+      preLoaderRoute: typeof ServerFnExampleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts/': {
@@ -162,7 +162,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   PostsRoute: PostsRouteWithChildren,
-  RunServerIndexRoute: RunServerIndexRoute,
+  ServerFnExampleIndexRoute: ServerFnExampleIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

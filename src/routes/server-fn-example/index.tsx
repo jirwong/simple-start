@@ -1,7 +1,7 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 
-export const Route = createFileRoute('/run-server/')({
+export const Route = createFileRoute('/server-fn-example/')({
   component: RouteComponent,
   loader: async () => {
     return await getDataFn();
